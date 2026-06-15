@@ -1,26 +1,35 @@
-import { Container, Box } from '@mui/material';
+import { Container, Box, CircularProgress, Typography } from '@mui/material';
 import Column from '../components/Column';
 import TaskCard from '../components/TaskCard';
-
-const mockTasks = [
-  { id: 1, title: 'отпраздновать', status: 0 },
-  { id: 2, title: 'Покушать', status: 0 },
-  { id: 3, title: 'желательно сделать дз по разработке', status: 1 },
-  { id: 4, title: 'Поиграть в REPO с Дашей и Ульяной', status: 2 },
-];
+import { useTasks } from '../hooks/useTasks';
 
 const BoardPage = () => {
+  const { data: tasks, isLoading, isError } = useTasks();
+
+  if (isLoading) {
+    return (
+      <Container style={{ marginTop: 32, textAlign: 'center' }}>
+        <CircularProgress />
+      </Container>
+    );
+  } if (isError) {
+    return (
+      <Container style={{ marginTop: 32, textAlign: 'center' }}>
+        <Typography color="error">ошибка загрузки задач</Typography>
+      </Container>
+    );
+  }
   const tasksByStatus = {
-    0: mockTasks.filter(task => task.status === 0),
-    1: mockTasks.filter(task => task.status === 1),
-    2: mockTasks.filter(task => task.status === 2),
+    0: tasks?.filter(task => task.status === 0) ?? [],
+    1: tasks?.filter(task => task.status === 1) ?? [],
+    2: tasks?.filter(task => task.status === 2) ?? [],
   };
 
   return (
     <Container style={{ marginTop: 32 }}>
       <Box style={{ display: 'flex', gap: 24, flexWrap: 'wrap' }}>
         <Box style={{ flex: 1, minWidth: 280 }}>
-          <Column title="Надо">
+          <Column title="Надо сделать">
             {tasksByStatus[0].map(task => (
               <TaskCard key={task.id} id={task.id} title={task.title} />
             ))}
@@ -44,5 +53,4 @@ const BoardPage = () => {
     </Container>
   );
 };
-
 export default BoardPage;
