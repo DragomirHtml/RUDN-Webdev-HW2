@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import TaskAltIcon from '@mui/icons-material/TaskAlt';
 const Header = () => {
   return (
-    <AppBar position="static" style={{ backgroundColor: '#8771ff' }}>
+    <AppBar position="static" style={{ backgroundColor: '#4A55A2' }}>
       <Toolbar>
 <TaskAltIcon style={{ marginRight: 16, color: 'white' }} />
 <Typography variant="h6" style={{ flexGrow: 1 }}>
